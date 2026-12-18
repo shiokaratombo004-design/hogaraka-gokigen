@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ec">
+<title>ほがらかごきげん</title>
+<style>
+:root{--bg:#f7f5ec;--paper:#fffefa;--green:#58745e;--green2:#e7eee5;--ink:#303a31;--muted:#788078;--line:#e7e6dc;--coral:#d98d76}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+header{padding:22px 18px 14px;max-width:760px;margin:auto}h1{font-size:25px;margin:0;color:var(--green);letter-spacing:.04em}header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:0 14px 90px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #31402008}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);font-size:12px}
+input,textarea,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:white;color:var(--ink);margin:5px 0 12px}
+textarea{min-height:78px;resize:vertical}button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--green);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:var(--green2);color:var(--green)}button.danger{background:#f7e8e3;color:#8e4b3b}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}.tabs button{white-space:nowrap;padding:10px 13px}.tabs button.active{background:var(--green)}
+.hidden{display:none!important}.choice{display:inline-flex;align-items:center;gap:6px;background:#f1f3ec;border-radius:20px;padding:8px 11px;margin:4px 4px 4px 0;font-size:13px}.choice input{width:auto;margin:0}
+.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border:0}.entry p{white-space:pre-wrap;margin:5px 0}.tag{font-size:12px;color:var(--green);background:var(--green2);padding:4px 8px;border-radius:20px;display:inline-block;margin:3px 3px 3px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+nav button{flex:1;max-width:180px;padding:10px 5px;font-size:12px;background:transparent;color:var(--green)}nav button.active{background:var(--green2)}
+.notice{padding:10px 12px;border-radius:10px;background:#f4f1e6;color:#6c654f;font-size:12px;margin:10px 0}
+label{font-size:13px;font-weight:600}#status{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<header><h1>ほがらかごきげん</h1><p>小さな幸せを、家族と分かち合う。</p></header>
+<main>
+<section id="auth" class="panel">
+<h2>ログイン / 新規登録</h2>
+<label>メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="メールアドレス">
+<label>パスワード</label><input id="password" type="password" autocomplete="current-password" placeholder="6文字以上">
+<div class="actions"><button id="signup">新規登録</button><button id="login" class="secondary">ログイン</button></div>
+<p id="authMsg" class="sub"></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="panel">
+<div class="actions" style="justify-content:space-between;align-items:center"><div><h2 style="margin:0">こんにちは</h2><span id="userLabel" class="sub"></span></div><button id="logout" class="secondary">ログアウト</button></div>
+</div>
+<div class="panel">
+<h2>家族の設定</h2>
+<p class="sub">家族で同じ招待コードを使います。最初の人がコードを作り、家族に共有してください。</p>
+<label>家族の招待コード</label><input id="familyCode" placeholder="例：家族で決めた長いコード">
+<div class="actions"><button id="joinFamily">この家族に参加 / 設定</button></div>
+<p id="familyMsg" class="sub"></p>
+</div>
+<div class="tabs">
+<button data-tab="write" class="active">記録する</button><button data-tab="family">家族の記録</button><button data-tab="private">自分だけ</button>
+</div>
+<section id="tab-write" class="panel">
+<h2>今週の幸せ</h2>
+<p class="sub">今週うれしかったこと、心がゆるんだこと。</p>
+<div id="happyChoices"></div>
+<label>その他・自由記述</label><textarea id="happyOther" placeholder="小さなことでも大丈夫"></textarea>
+<h2 style="margin-top:18px">感謝したこと</h2><div id="thanksChoices"></div>
+<label>その他・自由記述</label><textarea id="thanksOther"></textarea>
+<label>その他のできごと</label><textarea id="eventOther" placeholder="誰かとの会話、気づいたことなど"></textarea>
+<div class="actions"><button id="saveShared">家族に共有して保存</button></div>
+<p class="sub" id="saveMsg"></p>
+</section>
+<section id="tab-family" class="panel hidden">
+<h2>家族の記録</h2><p class="sub">同じ家族コードに参加している人の共有記録。</p><div id="familyEntries">家族コードを設定すると表示されます。</div>
+</section>
+<section id="tab-private" class="panel hidden">
+<h2>自分だけのメモ</h2>
+<p class="sub">ここに書いた内容は家族の記録には表示されません。</p>
+<textarea id="privateText" placeholder="気持ちの整理や、自分だけに残したいこと"></textarea>
+<button id="savePrivate">自分だけに保存</button>
+<p id="privateMsg" class="sub"></p><div id="privateEntries"></div>
+</section>
+</section>
+</main>
+<nav id="bottomNav" class="hidden"><button data-tab="write" class="active">✎ 記録する</button><button data-tab="family">♡ 家族の記録</button><button data-tab="private">☘ 自分だけ</button></nav>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection, query, where, orderBy, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA11H8S_3w2JzEC7s5RnHUBWnlsE21oO1o",
+  authDomain: "hogaraka-gokigen.firebaseapp.com",
+  projectId: "hogaraka-gokigen",
+  storageBucket: "hogaraka-gokigen.firebasestorage.app",
+  messagingSenderId: "881547977816",
+  appId: "1:881547977816:web:6cbdd6c81a9c221008162d"
+};
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+let user=null, familyId=localStorage.getItem("hg_family_"+(auth.currentUser?.uid||""))||"";
+const happy=["ごはんがおいしかった","自分の時間を楽しめた","部屋がきれいになった","たくさん笑った","誰かと一緒に過ごせた"];
+const thanks=["気遣ってくれた","話を聞いてくれた","助けてくれた","一緒に過ごしてくれた"];
+function choices(id,items){document.getElementById(id).innerHTML=items.map((x,i)=>`<label class="choice"><input type="checkbox" value="${x.replaceAll('"','&quot;')}"> ${x}</label>`).join("")}
+choices("happyChoices",happy);choices("thanksChoices",thanks);
+const $=id=>document.getElementById(id);
+$("signup").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("email").value,$("password").value);$("authMsg").textContent="登録しました。"}catch(e){$("authMsg").textContent=errorText(e)}};
+$("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value)}catch(e){$("authMsg").textContent=errorText(e)}};
+$("logout").onclick=()=>signOut(auth);
+function errorText(e){return ({ "auth/invalid-email":"メールアドレスを確認してください。","auth/weak-password":"パスワードは6文字以上にしてください。","auth/email-already-in-use":"このメールアドレスは登録済みです。","auth/invalid-credential":"メールアドレスかパスワードが違います。"})[e.code]||e.message}
+onAuthStateChanged(auth,async u=>{user=u;$("auth").classList.toggle("hidden",!!u);$("app").classList.toggle("hidden",!u);$("bottomNav").classList.toggle("hidden",!u);if(u){$("userLabel").textContent=u.email;familyId=localStorage.getItem("hg_family_"+u.uid)||"";$("familyCode").value=familyId;await loadPrivate()}});
+function switchTab(t){["write","family","private"].forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==t));document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));if(t==="family")loadFamily()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("joinFamily").onclick=async()=>{const code=$("familyCode").value.trim();if(code.length<12){$("familyMsg").textContent="招待コードは12文字以上にしてください。";return}try{await setDoc(doc(db,"families",code,"members",user.uid),{email:user.email,joinedAt:serverTimestamp()});familyId=code;localStorage.setItem("hg_family_"+user.uid,code);$("familyMsg").textContent="家族コードを設定しました。家族にも同じコードを共有してください。";}catch(e){$("familyMsg").textContent=errorText(e)}};
+function checked(id){return [...document.querySelectorAll("#"+id+" input:checked")].map(x=>x.value)}
+$("saveShared").onclick=async()=>{if(!familyId){$("saveMsg").textContent="先に家族の招待コードを設定してください。";return}try{await addDoc(collection(db,"families",familyId,"entries"),{uid:user.uid,author:user.email,weekOf:new Date().toISOString().slice(0,10),happy:checked("happyChoices"),happyOther:$("happyOther").value.trim(),thanks:checked("thanksChoices"),thanksOther:$("thanksOther").value.trim(),eventOther:$("eventOther").value.trim(),createdAt:serverTimestamp()});$("saveMsg").textContent="家族に共有しました。";["happyOther","thanksOther","eventOther"].forEach(x=>$(x).value="");document.querySelectorAll("#happyChoices input,#thanksChoices input").forEach(x=>x.checked=false)}catch(e){$("saveMsg").textContent=errorText(e)}};
+async function loadFamily(){if(!familyId){$("familyEntries").textContent="先に家族コードを設定してください。";return}try{const q=query(collection(db,"families",familyId,"entries"),orderBy("createdAt","desc"));const snap=await getDocs(q);$("familyEntries").innerHTML=snap.empty?"まだ記録はありません。":snap.docs.map(d=>{const x=d.data();return `<div class="entry"><span class="sub">${esc(x.author||"家族")} ・ ${x.weekOf||""}</span><div>${(x.happy||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><p>${esc(x.happyOther||"")}</p><div>${(x.thanks||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><p>${esc(x.thanksOther||"")}</p><p>${esc(x.eventOther||"")}</p></div>`}).join("")}catch(e){$("familyEntries").textContent=errorText(e)}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("savePrivate").onclick=async()=>{const body=$("privateText").value.trim();if(!body)return;$("privateMsg").textContent="保存中…";try{await addDoc(collection(db,"users",user.uid,"privateNotes"),{body,createdAt:serverTimestamp()});$("privateText").value="";$("privateMsg").textContent="自分だけのメモに保存しました。";await loadPrivate()}catch(e){$("privateMsg").textContent=errorText(e)}};
+async function loadPrivate(){if(!user)return;try{const q=query(collection(db,"users",user.uid,"privateNotes"),orderBy("createdAt","desc"));const snap=await getDocs(q);$("privateEntries").innerHTML=snap.docs.map(d=>`<div class="entry"><p>${esc(d.data().body)}</p><span class="sub">${d.data().createdAt?.toDate?.().toLocaleString("ja-JP")||""}</span></div>`).join("")}catch(e){$("privateEntries").textContent=errorText(e)}}
+</script>
+</body></html>
