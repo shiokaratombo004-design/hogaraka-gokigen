@@ -6,71 +6,92 @@
 <meta name="theme-color" content="#fff5f8">
 <title>ほがらかごきげん</title>
 <style>
-:root{--bg:#fff5f8;--paper:#fffdfd;--pink:#c97898;--pink-dark:#a95779;--pink-soft:#fbe8ef;--lav:#eee9fb;--lav-dark:#7869a6;--ink:#493d48;--muted:#928391;--line:#f0dfe7;--peach:#fff0e8}
+:root{--bg:#fff5f8;--paper:#fffdfd;--pink:#c97898;--pink-dark:#a95779;--pink-soft:#fbe8ef;--lav:#eee9fb;--lav-dark:#7869a6;--ink:#493d48;--muted:#928391;--line:#f0dfe7;--peach:#fff0e8;--mint:#edf7f0}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(145deg,#fff5f8 0%,#f7f2ff 55%,#fff8f1 100%);background-attachment:fixed;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
-header{padding:25px 18px 16px;max-width:760px;margin:auto;text-align:center}
+header{padding:24px 18px 15px;max-width:760px;margin:auto;text-align:center}
 h1{font-size:25px;margin:0;color:var(--pink-dark);letter-spacing:.07em}
 header p{margin:7px 0 0;color:var(--muted);font-size:13px}
 main{max-width:760px;margin:auto;padding:0 14px 105px}
-.panel{background:#fffdfdeF;border:1px solid #f1dfe8;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 6px 22px #87536d0b}
+.panel{background:#fffdfded;border:1px solid #f1dfe8;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 6px 22px #87536d0b}
 h2{font-size:17px;margin:0 0 13px;color:#76556a}
 h3{font-size:15px;margin:0 0 8px}
-.sub{color:var(--muted);font-size:12px;line-height:1.6}
+.sub{color:var(--muted);font-size:12px;line-height:1.75}
 input,textarea,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;color:var(--ink);margin:5px 0 12px;outline-color:#d99bb3}
-textarea{min-height:78px;resize:vertical}
-button{font:inherit;border:0;border-radius:14px;padding:12px 16px;background:var(--pink);color:white;font-weight:650;cursor:pointer}
+textarea{min-height:72px;resize:vertical}
+button{font:inherit;border:0;border-radius:14px;padding:11px 15px;background:var(--pink);color:white;font-weight:650;cursor:pointer}
 button.secondary{background:var(--lav);color:var(--lav-dark)}
-button.danger{background:#f8e8e8;color:#985b62}
+button:disabled{opacity:.55;cursor:default}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .actions button{flex:1}
 .hidden{display:none!important}
-.choice{display:inline-flex;align-items:center;gap:6px;background:#f9edf2;border-radius:22px;padding:9px 12px;margin:4px 4px 4px 0;font-size:13px}
-.choice input{width:auto;margin:0;accent-color:var(--pink)}
 .entry{border-top:1px solid var(--line);padding:13px 0}
 .entry:first-child{border:0}
-.entry p{white-space:pre-wrap;margin:6px 0}
+.entry p{white-space:pre-wrap;margin:6px 0;line-height:1.65}
 .tag{font-size:12px;color:#875d76;background:var(--pink-soft);padding:5px 9px;border-radius:20px;display:inline-block;margin:3px 3px 3px 0}
 .mood-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 15px}
 .mood-option{position:relative}
 .mood-option input{position:absolute;opacity:0;pointer-events:none}
-.mood-option span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;border:1px solid var(--line);border-radius:16px;background:#fff8fb;font-size:12px}
-.mood-option b{font-size:23px}
+.mood-option span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;border:1px solid var(--line);border-radius:16px;background:#fff8fb;font-size:12px}
+.mood-option b{font-size:22px}
 .mood-option input:checked+span{border:2px solid var(--pink);background:var(--pink-soft);color:var(--pink-dark)}
+.choice{display:inline-flex;align-items:center;gap:6px;background:#f9edf2;border-radius:22px;padding:9px 12px;margin:4px 4px 4px 0;font-size:13px}
+.choice input{width:auto;margin:0;accent-color:var(--pink)}
+.notice{padding:13px 14px;border-radius:15px;background:var(--peach);color:#896a60;font-size:12px;line-height:1.8;margin:12px 0}
+.promise{background:linear-gradient(135deg,#fff7f1,#fff3f8 55%,#f5f1ff);border:1px solid #f2e2e9;border-radius:19px;padding:17px;margin-bottom:14px}
+.promise .headline{font-size:20px;color:var(--pink-dark);font-weight:750;margin-bottom:5px}
+.promise .subhead{font-size:15px;color:#896a78;font-weight:650;margin-bottom:8px}
+.promise ul{padding:0 0 0 2px;margin:8px 0 0;list-style:none;line-height:1.9;font-size:12px;color:#826f7b}
+.promise li{margin:2px 0}
+.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+.month-head strong{font-size:16px;color:#76556a}
+.month-head button{padding:8px 12px;background:#f7edf2;color:#95677e}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;color:#a18c99;font-size:11px;padding:4px 0}
+.day{min-height:53px;padding:5px 2px;border:1px solid #f1e5eb;border-radius:12px;background:#fffafb;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font-size:12px;font-weight:500}
+.day .dot{font-size:10px;line-height:1;color:var(--pink)}
+.day.selected{border:2px solid var(--pink);background:var(--pink-soft);color:var(--pink-dark);font-weight:750}
+.day.today:not(.selected){background:#f4f0ff;border-color:#ded6f3}
+.day.other{opacity:.32}
+.day.empty{visibility:hidden}
+.calendar-legend{font-size:11px;color:var(--muted);margin-top:8px}
+.member-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 0 9px}
+.member-tabs button{white-space:nowrap;flex:0 0 auto;padding:8px 13px;background:#f5eff8;color:#807092;font-size:12px}
+.member-tabs button.active{background:var(--pink-soft);color:var(--pink-dark);box-shadow:inset 0 0 0 1px #efcbd9}
+.selected-date{font-size:13px;font-weight:700;color:#89677b;margin:15px 0 7px}
+#status{font-size:12px;color:var(--muted);margin-top:8px}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf2F2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:9px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
 nav button{width:min(29%,170px);flex:0 1 170px;padding:11px 5px;font-size:12px;background:transparent;color:#92788a;border:1px solid transparent}
 nav button.active{background:var(--pink-soft);color:var(--pink-dark);border-color:#f2d3df}
-.notice{padding:11px 13px;border-radius:13px;background:var(--peach);color:#896a60;font-size:12px;margin:10px 0}
-#status{font-size:12px;color:var(--muted);margin-top:8px}
-hr{border:0;border-top:1px solid var(--line);margin:17px 0}
-@media(min-width:600px){.panel{padding:22px}.mood-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:600px){.panel{padding:22px}.mood-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.day{min-height:65px}}
 </style>
 </head>
 <body>
 <header><h1>ほがらかごきげん 🌷</h1><p>小さな幸せを、家族と分かち合う。</p></header>
 <main>
 <section id="auth" class="panel">
-<h2>ログイン / 新規登録</h2>
+<h2>ログイン / 新規登録 🌼</h2>
 <div id="signupNameWrap" class="hidden"><label>ニックネーム</label><input id="signupName" maxlength="24" autocomplete="nickname" placeholder="家族に表示する名前"></div>
 <label>メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="メールアドレス">
 <label>パスワード</label><input id="password" type="password" autocomplete="current-password" placeholder="6文字以上">
 <div class="actions"><button id="signup">新規登録</button><button id="login" class="secondary">ログイン</button></div>
 <p id="authMsg" class="sub"></p>
 </section>
-
 <section id="app" class="hidden">
 <div class="panel">
 <div class="actions" style="justify-content:space-between;align-items:center">
 <div><h2 style="margin:0">こんにちは 🌼</h2><span id="userLabel" class="sub"></span></div>
 <button id="logout" class="secondary" style="flex:0 0 auto">ログアウト</button>
 </div>
-<hr>
-<label>ニックネームの変更</label>
-<div class="actions"><input id="nickname" maxlength="24" placeholder="家族に表示する名前" style="margin:5px 0;flex:1"><button id="saveNickname" style="flex:0 0 auto">変更</button></div>
-<p id="nicknameMsg" class="sub"></p>
+<div id="nicknameSetup" class="hidden">
+<hr><p class="sub">家族に表示するニックネームを設定してください。設定は一度だけです。</p>
+<input id="nicknameOnce" maxlength="24" placeholder="ニックネーム">
+<button id="saveNicknameOnce">ニックネームを設定</button><p id="nicknameMsg" class="sub"></p>
+</div>
 </div>
 <div class="panel">
-<h2>家族の設定</h2>
+<h2>🏡 家族の設定</h2>
 <p class="sub">家族で同じ招待コードを使います。最初の人がコードを決め、家族に共有してください。</p>
 <label>家族の招待コード</label><input id="familyCode" placeholder="例：家族で決めた長いコード">
 <div class="actions"><button id="joinFamily">この家族に参加 / 設定</button></div>
@@ -78,8 +99,30 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 </div>
 
 <section id="tab-write" class="panel">
-<h2>今日の気分 ☁️</h2>
-<p class="sub">今日の気分をひとつ選んで、家族と共有。</p>
+<div class="promise">
+<div class="headline">🌼 今日の交換日記</div>
+<div class="subhead">小さな気持ちを届けよう</div>
+<div style="font-size:13px;color:#806e7a">幸せも、感謝も、何気ないできごとも。書けるところから。</div>
+<hr style="margin:12px 0;border-color:#efdee7">
+<strong style="font-size:13px;color:#89677b">🌷 この場所の約束</strong>
+<ul>
+<li>🌱 書けない日があってもいい。</li>
+<li>☁️ 感謝が見つからなくてもいい。</li>
+<li>🫧 自分の気持ちを大切にしていい。</li>
+<li>🐈 誰かと比べなくていい。</li>
+<li>🍀 何気ない一日も、大切な一日。</li>
+<li>🌙 昨日と違う気持ちでもいい。</li>
+</ul>
+<div style="text-align:center;color:#a66d85;font-weight:700;margin-top:10px">今日も、ほがらかに。ごきげんに。🌷</div>
+</div>
+<h2>📅 日付を選んで記録しよう</h2>
+<p class="sub">思いついた日だけで大丈夫。毎日書かなくても、空白の日があっても大丈夫です。</p>
+<div class="month-head"><button id="writePrev" aria-label="前の月">‹</button><strong id="writeMonth"></strong><button id="writeNext" aria-label="次の月">›</button></div>
+<div id="writeCalendar" class="calendar"></div>
+<div class="calendar-legend">🌸 記録がある日　・ 選択中の日</div>
+<div class="selected-date" id="writeSelectedLabel"></div>
+<h2 style="margin-top:15px">☁️ 今日の気分</h2>
+<p class="sub">今の気持ちに近いものを、ひとつ選んでみましょう。選ばなくても大丈夫。</p>
 <div id="moodChoices" class="mood-grid">
 <label class="mood-option"><input type="radio" name="mood" value="ごきげん"><span><b>😊</b>ごきげん</span></label>
 <label class="mood-option"><input type="radio" name="mood" value="おだやか"><span><b>😌</b>おだやか</span></label>
@@ -88,24 +131,32 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 <label class="mood-option"><input type="radio" name="mood" value="おつかれ"><span><b>😮‍💨</b>おつかれ</span></label>
 <label class="mood-option"><input type="radio" name="mood" value="しょんぼり"><span><b>😢</b>しょんぼり</span></label>
 </div>
-<button id="saveMood" class="secondary">今日の気分を共有する</button>
-<p id="moodMsg" class="sub"></p>
 <hr>
-<h2>今週の幸せ</h2>
-<p class="sub">今週うれしかったこと、心がゆるんだこと。</p>
+<h2>🍓 幸せだったこと</h2>
+<p class="sub">小さなことでも、思いつかなくても。気軽に選んでみてね。</p>
 <div id="happyChoices"></div>
-<label>その他・自由記述</label><textarea id="happyOther" placeholder="小さなことでも大丈夫"></textarea>
-<h2 style="margin-top:18px">感謝したこと</h2><div id="thanksChoices"></div>
-<label>その他・自由記述</label><textarea id="thanksOther"></textarea>
-<label>その他のできごと</label><textarea id="eventOther" placeholder="誰かとの会話、気づいたことなど"></textarea>
-<div class="actions"><button id="saveShared">家族に共有して保存</button></div>
+<label>そのほかにあった幸せ</label><textarea id="happyOther" placeholder="たとえば、季節の花を見つけた…"></textarea>
+<h2 style="margin-top:18px">💐 感謝したこと</h2>
+<p class="sub">誰かの優しさや、ありがたかったことがあれば。</p><div id="thanksChoices"></div>
+<label>そのほかに感謝したこと</label><textarea id="thanksOther" placeholder="自由に書いてね"></textarea>
+<label>🕊️ 何気ないできごと</label><textarea id="eventOther" placeholder="誰かとの会話、気づいたこと、今日の出来事など"></textarea>
+<div class="notice">🫧 書けない日があっても大丈夫。感謝が見つからない日もあるよね。書けるところだけ、あなたのペースで。</div>
+<div class="actions"><button id="saveShared">家族に共有して保存 🌷</button></div>
 <p class="sub" id="saveMsg"></p>
 </section>
+
 <section id="tab-family" class="panel hidden">
-<h2>家族の記録 ♡</h2><p class="sub">同じ家族コードに参加している人の共有記録。</p><div id="familyEntries">家族コードを設定すると表示されます。</div>
+<h2>👨‍👩‍👧‍👦 家族の記録</h2>
+<p class="sub">みんなの毎日に、ちょっとおじゃま。それぞれのペースで残した日々をのぞいてみましょう。</p>
+<div id="memberTabs" class="member-tabs"></div>
+<div class="month-head"><button id="familyPrev" aria-label="前の月">‹</button><strong id="familyMonth"></strong><button id="familyNext" aria-label="次の月">›</button></div>
+<div id="familyCalendar" class="calendar"></div>
+<div class="calendar-legend">🌸 記録がある日</div>
+<div class="selected-date" id="familySelectedLabel"></div>
+<div id="familyEntries"><p class="sub">家族コードを設定すると表示されます。</p></div>
 </section>
 <section id="tab-private" class="panel hidden">
-<h2>自分だけのメモ ☘</h2>
+<h2>🔒 自分だけのメモ ☘️</h2>
 <p class="sub">ここに書いた内容は家族の記録には表示されません。</p>
 <textarea id="privateText" placeholder="気持ちの整理や、自分だけに残したいこと"></textarea>
 <button id="savePrivate">自分だけに保存</button>
@@ -113,11 +164,11 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 </section>
 </section>
 </main>
-<nav id="bottomNav" class="hidden"><button data-tab="write" class="active">🌷 記録する</button><button data-tab="family">♡ 家族の記録</button><button data-tab="private">☘ 自分だけ</button></nav>
+<nav id="bottomNav" class="hidden"><button data-tab="write" class="active">🌷 記録する</button><button data-tab="family">♡ 家族の記録</button><button data-tab="private">☘️ 自分だけ</button></nav>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, addDoc, collection, query, orderBy, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, addDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA11H8S_3w2JzEC7s5RnHUBWnlsE21oO1o",
@@ -128,69 +179,134 @@ const firebaseConfig = {
   appId: "1:881547977816:web:6cbdd6c81a9c221008162d"
 };
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-let user=null, familyId="";
-const happy=["ごはんがおいしかった","自分の時間を楽しめた","部屋がきれいになった","たくさん笑った","誰かと一緒に過ごせた"];
-const thanks=["気遣ってくれた","話を聞いてくれた","助けてくれた","一緒に過ごしてくれた"];
+let user=null, familyId="", allEntries=[], members=[], selectedMember="all";
+let writeDate=todayKey(), writeMonth=new Date(), familyDate=todayKey(), familyMonth=new Date();
+const happy=["ごはんがおいしかった","天気がよかった","よく眠れた","部屋がきれいになった","たくさん笑った","かわいいものに出会った","自分の時間を楽しめた","誰かと一緒に過ごせた"];
+const thanks=["ごはんを作ってくれた","話を聞いてくれた","手伝ってくれた","気遣ってくれた","一緒にいてくれた","見守ってくれた"];
 const $=id=>document.getElementById(id);
+function todayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function parseKey(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function choices(id,items){$(id).innerHTML=items.map(x=>`<label class="choice"><input type="checkbox" value="${esc(x)}"> ${esc(x)}</label>`).join("")}
 choices("happyChoices",happy);choices("thanksChoices",thanks);
+function checked(id){return [...document.querySelectorAll("#"+id+" input:checked")].map(x=>x.value)}
+function setChecked(id,values=[]){document.querySelectorAll("#"+id+" input").forEach(x=>x.checked=values.includes(x.value))}
+function getMood(){return document.querySelector('input[name="mood"]:checked')?.value||""}
+function setMood(value){document.querySelectorAll('input[name="mood"]').forEach(x=>x.checked=x.value===value)}
+function entryDate(x){return x.date||x.weekOf||""}
+function dateEntries(date,uid=null){return allEntries.filter(x=>entryDate(x)===date&&(!uid||x.uid===uid))}
+function displayName(uid,entry){const m=members.find(x=>x.uid===uid);const a=entry.author||"";if(a&&!a.includes("@"))return a;const n=m?.displayName||"";if(n&&!n.includes("@"))return n;if(uid===user?.uid&&user?.displayName)return user.displayName;return "家族"}
+function memberLabel(m){const n=m.displayName||"";if(n&&!n.includes("@"))return n;if(m.uid===user?.uid&&user?.displayName)return user.displayName;return "家族"}
+function errorText(e){return ({"auth/invalid-email":"メールアドレスを確認してください。","auth/weak-password":"パスワードは6文字以上にしてください。","auth/email-already-in-use":"このメールアドレスは登録済みです。","auth/invalid-credential":"メールアドレスかパスワードが違います。"})[e.code]||e.message}
 $("signup").onclick=async()=>{
-  $("signupNameWrap").classList.remove("hidden");
-  const name=$("signupName").value.trim();
-  if(!name){$("authMsg").textContent="新規登録にはニックネームを入力してください。";$("signupName").focus();return}
+  if($("signupNameWrap").classList.contains("hidden")){$("signupNameWrap").classList.remove("hidden");$("authMsg").textContent="ニックネームを入力して、もう一度「新規登録」を押してください。";$("signupName").focus();return}
+  const name=$("signupName").value.trim();if(!name){$("authMsg").textContent="ニックネームを入力してください。";return}
   try{const cred=await createUserWithEmailAndPassword(auth,$("email").value,$("password").value);await updateProfile(cred.user,{displayName:name});$("authMsg").textContent="登録しました。"}
   catch(e){$("authMsg").textContent=errorText(e)}
 };
 $("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value)}catch(e){$("authMsg").textContent=errorText(e)}};
 $("logout").onclick=()=>signOut(auth);
-function errorText(e){return ({"auth/invalid-email":"メールアドレスを確認してください。","auth/weak-password":"パスワードは6文字以上にしてください。","auth/email-already-in-use":"このメールアドレスは登録済みです。","auth/invalid-credential":"メールアドレスかパスワードが違います。"})[e.code]||e.message}
 onAuthStateChanged(auth,async u=>{
   user=u;$("auth").classList.toggle("hidden",!!u);$("app").classList.toggle("hidden",!u);$("bottomNav").classList.toggle("hidden",!u);
   if(u){
     familyId=localStorage.getItem("hg_family_"+u.uid)||"";
-    $("familyCode").value=familyId;
-    $("userLabel").textContent=u.displayName||u.email;
-    $("nickname").value=u.displayName||"";
+    $("familyCode").value=familyId;$("userLabel").textContent=u.displayName||"ニックネーム未設定";
+    $("nicknameSetup").classList.toggle("hidden",!!u.displayName);
     await loadPrivate();
-  }
+    if(familyId)await refreshFamilyData();
+    renderWriteCalendar();loadWriteDate();
+  }else{allEntries=[];members=[]}
 });
-function switchTab(t){["write","family","private"].forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==t));document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));if(t==="family")loadFamily()}
+function switchTab(t){["write","family","private"].forEach(x=>$("tab-"+x).classList.toggle("hidden",x!==t));document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));if(t==="family")refreshFamilyData()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
-$("saveNickname").onclick=async()=>{
-  const name=$("nickname").value.trim();if(!name){$("nicknameMsg").textContent="ニックネームを入力してください。";return}
-  try{await updateProfile(user,{displayName:name});if(familyId)await setDoc(doc(db,"families",familyId,"members",user.uid),{displayName:name,email:user.email},{merge:true});$("userLabel").textContent=name;$("nicknameMsg").textContent="ニックネームを変更しました。"}
+$("saveNicknameOnce").onclick=async()=>{
+  const name=$("nicknameOnce").value.trim();if(!name){$("nicknameMsg").textContent="ニックネームを入力してください。";return}
+  try{await updateProfile(user,{displayName:name});$("userLabel").textContent=name;$("nicknameSetup").classList.add("hidden");if(familyId)await setDoc(doc(db,"families",familyId,"members",user.uid),{displayName:name},{merge:true});$("nicknameMsg").textContent=""}
   catch(e){$("nicknameMsg").textContent=errorText(e)}
 };
 $("joinFamily").onclick=async()=>{
   const code=$("familyCode").value.trim();if(code.length<12){$("familyMsg").textContent="招待コードは12文字以上にしてください。";return}
-  try{await setDoc(doc(db,"families",code,"members",user.uid),{email:user.email,displayName:user.displayName||user.email,joinedAt:serverTimestamp()},{merge:true});familyId=code;localStorage.setItem("hg_family_"+user.uid,code);$("familyMsg").textContent="家族コードを設定しました。家族にも同じコードを共有してください。"}
+  try{await setDoc(doc(db,"families",code,"members",user.uid),{email:user.email,displayName:user.displayName||"家族",joinedAt:serverTimestamp()},{merge:true});familyId=code;localStorage.setItem("hg_family_"+user.uid,code);$("familyMsg").textContent="家族コードを設定しました。家族にも同じコードを共有してください。";await refreshFamilyData()}
   catch(e){$("familyMsg").textContent=errorText(e)}
 };
-function checked(id){return [...document.querySelectorAll("#"+id+" input:checked")].map(x=>x.value)}
-$("saveMood").onclick=async()=>{
-  if(!familyId){$("moodMsg").textContent="先に家族の招待コードを設定してください。";return}
-  const mood=document.querySelector('input[name="mood"]:checked')?.value;if(!mood){$("moodMsg").textContent="今日の気分を選んでください。";return}
-  try{const today=new Date().toLocaleDateString("sv-SE");await addDoc(collection(db,"families",familyId,"entries"),{uid:user.uid,author:user.displayName||user.email,kind:"mood",mood,date:today,weekOf:today,createdAt:serverTimestamp()});$("moodMsg").textContent="今日の気分を家族に共有しました。"}
-  catch(e){$("moodMsg").textContent=errorText(e)}
-};
+function renderCalendar(target,month,selected,dates,onPick){
+  const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),offset=first.getDay(),count=new Date(y,m+1,0).getDate();
+  const weekdays=["日","月","火","水","木","金","土"];
+  $(target).innerHTML=weekdays.map(w=>`<div class="weekday">${w}</div>`).join("");
+  for(let i=0;i<offset;i++)$(target).insertAdjacentHTML("beforeend",'<div class="day empty"></div>');
+  for(let day=1;day<=count;day++){
+    const key=dateKey(new Date(y,m,day)),has=dates.has(key),isToday=key===todayKey(),isSelected=key===selected;
+    const b=document.createElement("button");b.className="day"+(isSelected?" selected":"")+(isToday?" today":"");b.innerHTML=`<span>${day}</span>${has?'<span class="dot">🌸</span>':''}`;b.onclick=()=>onPick(key);$(target).appendChild(b);
+  }
+  const total=offset+count;for(let i=total;i%7!==0;i++)$(target).insertAdjacentHTML("beforeend",'<div class="day empty"></div>');
+}
+function monthLabel(d){return `${d.getFullYear()}年${d.getMonth()+1}月`}
+function renderWriteCalendar(){
+  $("writeMonth").textContent=monthLabel(writeMonth);
+  const dates=new Set(allEntries.filter(x=>x.uid===user?.uid).map(entryDate).filter(Boolean));
+  renderCalendar("writeCalendar",writeMonth,writeDate,dates,key=>{writeDate=key;writeMonth=parseKey(key);renderWriteCalendar();loadWriteDate()});
+  $("writeSelectedLabel").textContent=`📅 ${writeDate.replaceAll("-","年").replace(/年(\d+)$/,"月$1日")} の記録`;
+}
+function loadWriteDate(){
+  const old=dateEntries(writeDate,user?.uid);
+  const daily=old.find(x=>x.date===writeDate)||old[0]||{};
+  setMood(daily.mood||"");
+  setChecked("happyChoices",daily.happy||[]);
+  setChecked("thanksChoices",daily.thanks||[]);
+  $("happyOther").value=daily.happyOther||"";
+  $("thanksOther").value=daily.thanksOther||"";
+  $("eventOther").value=daily.eventOther||"";
+  $("saveMsg").textContent=old.length?"この日の記録を編集できます。":"この日はまだ記録がありません。";
+}
+$("writePrev").onclick=()=>{writeMonth=new Date(writeMonth.getFullYear(),writeMonth.getMonth()-1,1);renderWriteCalendar()};
+$("writeNext").onclick=()=>{writeMonth=new Date(writeMonth.getFullYear(),writeMonth.getMonth()+1,1);renderWriteCalendar()};
 $("saveShared").onclick=async()=>{
   if(!familyId){$("saveMsg").textContent="先に家族の招待コードを設定してください。";return}
-  try{await addDoc(collection(db,"families",familyId,"entries"),{uid:user.uid,author:user.displayName||user.email,weekOf:new Date().toISOString().slice(0,10),happy:checked("happyChoices"),happyOther:$("happyOther").value.trim(),thanks:checked("thanksChoices"),thanksOther:$("thanksOther").value.trim(),eventOther:$("eventOther").value.trim(),createdAt:serverTimestamp()});$("saveMsg").textContent="家族に共有しました。";["happyOther","thanksOther","eventOther"].forEach(x=>$(x).value="");document.querySelectorAll("#happyChoices input,#thanksChoices input").forEach(x=>x.checked=false)}
-  catch(e){$("saveMsg").textContent=errorText(e)}
-};
-async function loadFamily(){
-  if(!familyId){$("familyEntries").textContent="先に家族コードを設定してください。";return}
+  const mood=getMood(),h=checked("happyChoices"),t=checked("thanksChoices"),happyOther=$("happyOther").value.trim(),thanksOther=$("thanksOther").value.trim(),eventOther=$("eventOther").value.trim();
+  if(!mood&&!h.length&&!t.length&&!happyOther&&!thanksOther&&!eventOther){$("saveMsg").textContent="書けるところがある日だけで大丈夫。何かひとつ選ぶか、入力してみてね。";return}
+  const date=writeDate;
   try{
-    const q=query(collection(db,"families",familyId,"entries"),orderBy("createdAt","desc"));const snap=await getDocs(q);
-    $("familyEntries").innerHTML=snap.empty?"まだ記録はありません。":snap.docs.map(d=>{
-      const x=d.data();
-      if(x.kind==="mood")return `<div class="entry"><span class="sub">${esc(x.author||"家族")} ・ ${esc(x.date||"")}</span><p style="font-size:18px">今日の気分：<strong>${esc(x.mood||"")}</strong></p></div>`;
-      return `<div class="entry"><span class="sub">${esc(x.author||"家族")} ・ ${esc(x.weekOf||"")}</span><div>${(x.happy||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><p>${esc(x.happyOther||"")}</p><div>${(x.thanks||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><p>${esc(x.thanksOther||"")}</p><p>${esc(x.eventOther||"")}</p></div>`
-    }).join("");
+    await setDoc(doc(db,"families",familyId,"entries",`${user.uid}_${date}`),{uid:user.uid,author:user.displayName||"家族",date,mood,happy:h,happyOther,thanks:t,thanksOther,eventOther,createdAt:serverTimestamp()},{merge:true});
+    $("saveMsg").textContent="家族に共有しました。🌷";
+    await refreshFamilyData();renderWriteCalendar();
+  }catch(e){$("saveMsg").textContent=errorText(e)}
+};
+async function refreshFamilyData(){
+  if(!familyId){$("familyEntries").innerHTML='<p class="sub">先に家族コードを設定してください。</p>';return}
+  try{
+    const [entrySnap,memberSnap]=await Promise.all([getDocs(collection(db,"families",familyId,"entries")),getDocs(collection(db,"families",familyId,"members"))]);
+    allEntries=entrySnap.docs.map(d=>({id:d.id,...d.data()}));
+    members=memberSnap.docs.map(d=>({uid:d.id,...d.data()}));
+    if(!members.some(m=>m.uid===user.uid))members.push({uid:user.uid,displayName:user.displayName||"家族"});
+    renderWriteCalendar();renderFamilyView();
   }catch(e){$("familyEntries").textContent=errorText(e)}
 }
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderFamilyView(){
+  $("familyMonth").textContent=monthLabel(familyMonth);
+  const tabs=[{uid:"all",name:"みんな"},...members.map(m=>({uid:m.uid,name:m.uid===user.uid?(memberLabel(m)||"わたし"):memberLabel(m)}))];
+  $("memberTabs").innerHTML=tabs.map(m=>`<button data-member="${esc(m.uid)}" class="${selectedMember===m.uid?"active":""}">${esc(m.name)}</button>`).join("");
+  $("memberTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{selectedMember=b.dataset.member;renderFamilyView()});
+  const filtered=selectedMember==="all"?allEntries:allEntries.filter(x=>x.uid===selectedMember);
+  const dates=new Set(filtered.map(entryDate).filter(Boolean));
+  renderCalendar("familyCalendar",familyMonth,familyDate,dates,key=>{familyDate=key;familyMonth=parseKey(key);renderFamilyView()});
+  $("familySelectedLabel").textContent=`📅 ${familyDate.replaceAll("-","年").replace(/年(\d+)$/,"月$1日")} の記録`;
+  const items=filtered.filter(x=>entryDate(x)===familyDate).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  if(!items.length){$("familyEntries").innerHTML='<p class="sub">この日の記録はまだありません。記録がない日も、それぞれの大切な一日です。🌱</p>';return}
+  $("familyEntries").innerHTML=items.map(x=>{
+    const author=esc(displayName(x.uid,x));
+    const parts=[];
+    if(x.mood)parts.push(`<p>☁️ 今日の気分：<strong>${esc(x.mood)}</strong></p>`);
+    if(x.happy?.length||x.happyOther)parts.push(`<div>🍓 幸せだったこと ${(x.happy||[]).map(v=>`<span class="tag">${esc(v)}</span>`).join("")}</div><p>${esc(x.happyOther||"")}</p>`);
+    if(x.thanks?.length||x.thanksOther)parts.push(`<div>💐 感謝したこと ${(x.thanks||[]).map(v=>`<span class="tag">${esc(v)}</span>`).join("")}</div><p>${esc(x.thanksOther||"")}</p>`);
+    if(x.eventOther)parts.push(`<p>🕊️ ${esc(x.eventOther)}</p>`);
+    if(x.kind==="mood"&&!x.mood)parts.push(`<p>${esc(x.mood||"")}</p>`);
+    return `<div class="entry"><strong>🌷 ${author}</strong>${parts.join("")}</div>`;
+  }).join("");
+}
+$("familyPrev").onclick=()=>{familyMonth=new Date(familyMonth.getFullYear(),familyMonth.getMonth()-1,1);renderFamilyView()};
+$("familyNext").onclick=()=>{familyMonth=new Date(familyMonth.getFullYear(),familyMonth.getMonth()+1,1);renderFamilyView()};
 $("savePrivate").onclick=async()=>{const body=$("privateText").value.trim();if(!body)return;$("privateMsg").textContent="保存中…";try{await addDoc(collection(db,"users",user.uid,"privateNotes"),{body,createdAt:serverTimestamp()});$("privateText").value="";$("privateMsg").textContent="自分だけのメモに保存しました。";await loadPrivate()}catch(e){$("privateMsg").textContent=errorText(e)}};
-async function loadPrivate(){if(!user)return;try{const q=query(collection(db,"users",user.uid,"privateNotes"),orderBy("createdAt","desc"));const snap=await getDocs(q);$("privateEntries").innerHTML=snap.docs.map(d=>`<div class="entry"><p>${esc(d.data().body)}</p><span class="sub">${d.data().createdAt?.toDate?.().toLocaleString("ja-JP")||""}</span></div>`).join("")}catch(e){$("privateEntries").textContent=errorText(e)}}
+async function loadPrivate(){if(!user)return;try{const snap=await getDocs(collection(db,"users",user.uid,"privateNotes"));const notes=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("privateEntries").innerHTML=notes.map(x=>`<div class="entry"><p>${esc(x.body)}</p><span class="sub">${x.createdAt?.toDate?.().toLocaleString("ja-JP")||""}</span></div>`).join("")}catch(e){$("privateEntries").textContent=errorText(e)}}
 </script>
 </body></html>
